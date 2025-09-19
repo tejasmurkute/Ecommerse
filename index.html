@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimalistic - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Minimalistic</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- 🔍 Search Bar -->
+<section class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search products...">
+</section>
+
+
+  <section class="container">
+    <div class="product">
+      <img src="Shoes.webp" alt="Shoes">
+      <h3>Stylish Shoes</h3>
+      <p>$49.99</p>
+      <button onclick="addToCart('Stylish Shoes', 49.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="SmartWatch.webp" alt="Smart Watch">
+      <h3>Smart Watch</h3>
+      <p>$89.99</p>
+      <button onclick="addToCart('Smart Watch', 89.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Headphones.jpg" alt="Headphones">
+      <h3>Wireless Headphones</h3>
+      <p>$59.99</p>
+      <button onclick="addToCart('Wireless Headphones', 59.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <img src="Backpack.webp" alt="Backpack">
+      <h3>Backpack</h3>
+      <p>$39.99</p>
+      <button onclick="addToCart('Backpack', 39.99)">Add to Cart</button>
+    </div>
+  </section>
+
+  <script>
+    function addToCart(product, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ product, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(product + " added to cart!");
+    }
+
+document.getElementById("searchInput").addEventListener("keyup", function() {
+  let filter = this.value.toLowerCase();
+  let products = document.querySelectorAll(".product, .card, .glass-card"); 
+
+  products.forEach(product => {
+    let text = product.textContent.toLowerCase();
+    if (text.includes(filter)) {
+      product.style.display = "";
+    } else {
+      product.style.display = "none";
+    }
+  });
+});
+
+  </script>
+</body>
+</html>

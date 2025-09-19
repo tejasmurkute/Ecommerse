@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Minimalistic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="cart-container">
+    <ul id="cart-items"></ul>
+    <h3 id="total">Total: $0.00</h3>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <script>
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let cartItems = document.getElementById("cart-items");
+      let totalElement = document.getElementById("total");
+
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        let li = document.createElement("li");
+        li.textContent = `${item.product} - $${item.price.toFixed(2)}`;
+
+        // Remove button
+        let btn = document.createElement("button");
+        btn.textContent = "❌";
+        btn.onclick = () => {
+          cart.splice(index, 1);
+          localStorage.setItem("cart", JSON.stringify(cart));
+          renderCart();
+        };
+
+        li.appendChild(btn);
+        cartItems.appendChild(li);
+      });
+
+      totalElement.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    function checkout() {
+      alert("Thank You for Shopping! Visit Again!!");
+      localStorage.removeItem("cart"); // Clear after checkout
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
